@@ -61,3 +61,14 @@ prebuilt_hidl_interfaces {
         "vendor.xiaomi.hardware.intentaware@1.0::IIntentAwareService",
     ],
 }
+
+prebuilt_etc {
+    name: "UkeRemovedApps",
+    src: "configs/removed_apps.txt",
+    filename: "uke_removed_apps.txt",
+    product_specific: true,
+    overrides: [
+        "Twelve",
+        "Jelly",
+    ],
+}

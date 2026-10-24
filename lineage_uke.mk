@@ -6,6 +6,9 @@
 
 BYPASS_CHARGE_SUPPORTED := true
 
+TARGET_PREBUILT_BCR := false
+TARGET_INCLUDE_GOOGLE_TELECOMM := false
+
 $(call inherit-product, $(SRC_TARGET_DIR)/product/core_64_bit_only.mk)
 $(call inherit-product, $(SRC_TARGET_DIR)/product/full_base.mk)
 
