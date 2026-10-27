@@ -354,6 +354,9 @@ PRODUCT_PACKAGES += \
 PRODUCT_PACKAGES += \
     android.hardware.thermal-service.qti
 
+PRODUCT_PACKAGES += \
+    ax_thermal_curve.sh
+
 # Update engine
 PRODUCT_PACKAGES += \
     update_engine \
