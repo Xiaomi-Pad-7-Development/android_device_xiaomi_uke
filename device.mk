@@ -172,6 +172,9 @@ PRODUCT_PACKAGES += \
 PRODUCT_PACKAGES += \
     vendor.lineage.health-service.uke
 
+PRODUCT_PACKAGES += \
+    vendor.lineage.touch-service.uke
+
 # Hypsys
 PRODUCT_PACKAGES += \
     xiaomi.system.hypsys.common-service
