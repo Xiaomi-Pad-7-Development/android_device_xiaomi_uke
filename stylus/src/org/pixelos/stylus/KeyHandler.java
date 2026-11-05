@@ -11,7 +11,6 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.IntentFilter;
 import android.os.UserHandle;
-import android.view.InputDevice;
 import android.view.KeyEvent;
 
 import com.android.internal.os.DeviceKeyHandler;
@@ -43,7 +42,8 @@ public final class KeyHandler implements DeviceKeyHandler {
     @Override
     public KeyEvent handleKeyEvent(KeyEvent event) {
         final String gesture = PenGestures.gestureFor(event.getScanCode());
-        if (gesture == null || !isPen(event.getDevice()) || mNotesApps.isInFront()) {
+        if (gesture == null || !PenGestures.isPen(event.getDevice())
+                || mNotesApps.isInFront()) {
             return event;
         }
         if (event.getAction() == KeyEvent.ACTION_DOWN && event.getRepeatCount() == 0) {
@@ -57,10 +57,5 @@ public final class KeyHandler implements DeviceKeyHandler {
             }
         }
         return null;
-    }
-
-    private static boolean isPen(InputDevice device) {
-        return device != null && device.getVendorId() == PenGestures.VENDOR_ID
-                && device.getProductId() == PenGestures.PRODUCT_ID;
     }
 }
