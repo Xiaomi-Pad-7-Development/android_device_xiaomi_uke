@@ -10,7 +10,6 @@ ro.bluetooth.wipower=false
 # CNE
 persist.vendor.cne.feature=1
 
-ro.product.marketname=Xiaomi Pad 7
 ro.product.mod_device=uke_global
 
 # Disable MTE Async for system server

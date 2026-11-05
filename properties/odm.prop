@@ -189,3 +189,5 @@ ro.vendor.audio.support.voiprx.441khz=true
 vendor.audio.dolby.control.support=true
 vendor.audio.useXiaomiSpatializer=true
 vendor.audio.wps.resume=false
+
+import /odm/etc/${ro.boot.product.hardware.sku}_model.prop
