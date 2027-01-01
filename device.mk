@@ -288,6 +288,7 @@ PRODUCT_PACKAGES += \
     NcmTetheringOverlay \
     SettingsOverlayUke \
     SettingsProviderOverlayUke \
+    SettingsProviderOverlayUkePoco \
     SystemUIOverlayUke \
     WifiOverlayUke
 
