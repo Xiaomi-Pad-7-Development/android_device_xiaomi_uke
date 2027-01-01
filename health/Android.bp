@@ -3,9 +3,26 @@
 // SPDX-License-Identifier: Apache-2.0
 //
 
-cc_binary {
+// Opt in only when the ROM routes scheduled charging to a time-aware
+// provider and sends threshold pairs supported by qti_battery_charger.
+// Product makefile: $(call soong_config_set,uke,charging_limit,true)
+soong_config_module_type {
+    name: "uke_health_binary",
+    module_type: "cc_binary",
+    config_namespace: "uke",
+    bool_variables: ["charging_limit"],
+    properties: ["cflags", "init_rc"],
+}
+
+uke_health_binary {
     name: "vendor.lineage.health-service.uke",
     init_rc: ["vendor.lineage.health-service.uke.rc"],
+    soong_config_variables: {
+        charging_limit: {
+            cflags: ["-DUKE_CHARGING_LIMIT"],
+            init_rc: ["vendor.lineage.health-service.uke-limit.rc"],
+        },
+    },
     vintf_fragments: ["vendor.lineage.health-service.uke.xml"],
     relative_install_path: "hw",
     vendor: true,

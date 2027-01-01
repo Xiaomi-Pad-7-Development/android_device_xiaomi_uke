@@ -1,0 +1,7 @@
+on post-fs-data
+    chown system system /sys/class/qcom-battery/charge_control_en
+    chmod 0660 /sys/class/qcom-battery/charge_control_en
+    chown system system /sys/class/power_supply/battery/charge_control_start_threshold
+    chmod 0660 /sys/class/power_supply/battery/charge_control_start_threshold
+    chown system system /sys/class/power_supply/battery/charge_control_end_threshold
+    chmod 0660 /sys/class/power_supply/battery/charge_control_end_threshold
